@@ -1,0 +1,5 @@
+ABHINAV TIWARI — RESUME PLACEHOLDER
+====================================
+
+Replace this file with your PDF resume (for example: public/resume/Abhinav-Tiwari-Resume.pdf)
+and update `resumeUrl` in `data/personal.ts`.

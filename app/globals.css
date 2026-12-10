@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #08090d;
+  --bg-secondary: #10121a;
+  --bg-surface: #151822;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-green: #10f5a0;
+  --accent-violet: #8b5cf6;
+  --accent-blue: #38bdf8;
+}
+
+html.light {
+  --bg-primary: #f6f8fb;
+  --bg-secondary: #ffffff;
+  --bg-surface: #eef2f7;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light theme surface adaptation when user toggles theme */
+html.light body {
+  background-color: #f6f8fb;
+  color: #0f172a;
+}
+
+html.light .bg-obsidian {
+  background-color: #f6f8fb;
+}
+
+html.light .bg-charcoal {
+  background-color: #ffffff;
+}
+
+html.light .bg-surface {
+  background-color: #eef2f7;
+}
+
+html.light .text-white {
+  color: #0f172a;
+}
+
+html.light .text-muted-grey {
+  color: #475569;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 245, 160, 0.45);
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(16, 18, 26, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  html.light .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(16, 245, 160, 0.35),
+      rgba(139, 92, 246, 0.25),
+      rgba(56, 189, 248, 0.2)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
