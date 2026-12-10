@@ -3,6 +3,7 @@ export interface ContactFormInput {
   email: string;
   subject: string;
   message: string;
+  website?: string;
 }
 
 export interface ContactValidationResult {
@@ -12,15 +13,22 @@ export interface ContactValidationResult {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Strips CR, LF, and NUL characters to prevent email header (CRLF) injection.
+ */
+export function sanitizeSingleLine(value: string): string {
+  return value.replace(/[\r\n\0]+/g, " ").trim();
+}
+
 export function validateContactForm(
   data: ContactFormInput
 ): ContactValidationResult {
   const errors: Partial<Record<keyof ContactFormInput, string>> = {};
 
-  const name = data.name.trim();
-  const email = data.email.trim();
-  const subject = data.subject.trim();
-  const message = data.message.trim();
+  const name = sanitizeSingleLine(data.name);
+  const email = sanitizeSingleLine(data.email);
+  const subject = sanitizeSingleLine(data.subject);
+  const message = data.message.replace(/\0/g, "").trim();
 
   if (name.length < 2) {
     errors.name = "Please enter your name (at least 2 characters).";
@@ -28,7 +36,7 @@ export function validateContactForm(
     errors.name = "Name must be under 100 characters.";
   }
 
-  if (!EMAIL_REGEX.test(email)) {
+  if (!EMAIL_REGEX.test(email) || email.length > 254) {
     errors.email = "Please enter a valid email address.";
   }
 

@@ -14,6 +14,7 @@ const initialValues: ContactFormInput = {
   email: "",
   subject: "",
   message: "",
+  website: "",
 };
 
 export function ContactForm() {
@@ -79,6 +80,20 @@ export function ContactForm() {
   return (
     <Card hover={false} className="p-6 sm:p-8">
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {/* Honeypot anti-spam field */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={form.website ?? ""}
+            onChange={(e) => setForm({ ...form, website: e.target.value })}
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label

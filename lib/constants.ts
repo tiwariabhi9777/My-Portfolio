@@ -1,9 +1,22 @@
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const SITE_CONFIG = {
   siteName: "ABHINAV.TIWARI",
   siteTitle: "Abhinav Tiwari — Software Developer & Aspiring AI Engineer",
   siteDescription:
     "Personal developer portfolio of Abhinav Tiwari — Software Developer, aspiring AI Engineer, and Cybersecurity & Cloud Computing enthusiast.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  siteUrl: resolveSiteUrl(),
   author: "Abhinav Tiwari",
 } as const;
 
